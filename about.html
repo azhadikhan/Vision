@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Emanverse</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0A1A0A;
+            color: #F5F0E8;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A1A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A843;
+            border-radius: 10px;
+        }
+
+        /* ===== LOADING ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0A1A0A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            animation: zoomIn 1.5s ease forwards;
+        }
+
+        .loader-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: #D4A843;
+            letter-spacing: 8px;
+        }
+
+        .loader-content h1 span {
+            color: #F5F0E8;
+        }
+
+        .loader-content .subtitle {
+            color: rgba(212, 168, 67, 0.5);
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(212, 168, 67, 0.1);
+            margin: 20px auto 0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            display: block;
+            width: 40%;
+            height: 100%;
+            background: #D4A843;
+            animation: loadBar 1.5s ease forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 0;
+            background: rgba(10, 26, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.06);
+            z-index: 9999;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 26, 10, 0.92);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #F5F0E8;
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo i {
+            color: #D4A843;
+            font-size: 1.4rem;
+        }
+
+        .nav-logo span {
+            color: #D4A843;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(245, 240, 232, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a i {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #F5F0E8;
+            background: rgba(212, 168, 67, 0.06);
+        }
+
+        .nav-links a:hover i {
+            opacity: 1;
+            color: #D4A843;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #D4A843, #F5E6B0);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 40%;
+        }
+
+        .nav-links a.active {
+            color: #F5F0E8;
+            background: rgba(212, 168, 67, 0.06);
+        }
+
+        .nav-links a.active i {
+            opacity: 1;
+            color: #D4A843;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-search-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 168, 67, 0.08);
+            color: rgba(245, 240, 232, 0.5);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-search-btn:hover {
+            background: rgba(212, 168, 67, 0.08);
+            color: #D4A843;
+            border-color: rgba(212, 168, 67, 0.15);
+            transform: rotate(5deg);
+        }
+
+        .nav-cta {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            color: #0A1A0A;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 168, 67, 0.25);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: #F5F0E8;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger:hover span {
+            background: #D4A843;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(10, 26, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(212, 168, 67, 0.04);
+        }
+
+        .search-bar.active {
+            max-height: 80px;
+            padding: 15px 0;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50px;
+            border: 1px solid rgba(212, 168, 67, 0.06);
+            padding: 0 20px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: rgba(212, 168, 67, 0.2);
+            box-shadow: 0 0 30px rgba(212, 168, 67, 0.04);
+        }
+
+        .search-container i {
+            color: rgba(245, 240, 232, 0.2);
+            font-size: 0.9rem;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 14px 16px;
+            background: transparent;
+            border: none;
+            color: #F5F0E8;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: rgba(245, 240, 232, 0.2);
+        }
+
+        .search-container button {
+            background: none;
+            border: none;
+            color: rgba(245, 240, 232, 0.2);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .search-container button:hover {
+            color: #FF6B6B;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            padding: 140px 40px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 168, 67, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatHeader 10s ease-in-out infinite;
+        }
+
+        @keyframes floatHeader {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-50px) scale(1.05); }
+        }
+
+        .page-header .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: #D4A843;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #F5F0E8;
+        }
+
+        .page-header h1 span {
+            color: #D4A843;
+        }
+
+        .page-header p {
+            color: rgba(245, 240, 232, 0.4);
+            max-width: 600px;
+            margin: 15px auto 0;
+            font-weight: 300;
+        }
+
+        /* ============================================================
+           ABOUT SECTION
+           ============================================================ */
+        .about-section {
+            padding: 60px 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-section .section-label {
+            font-size: 0.6rem;
+            letter-spacing: 6px;
+            color: #D4A843;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #F5F0E8;
+            margin-bottom: 10px;
+        }
+
+        .about-section h2 span {
+            color: #D4A843;
+        }
+
+        .about-section .sub-label {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.15);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            color: rgba(245, 240, 232, 0.6);
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .about-text .highlight {
+            color: #D4A843;
+            font-weight: 500;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image .about-icon {
+            font-size: 8rem;
+            color: #D4A843;
+            opacity: 0.08;
+            display: block;
+        }
+
+        .about-image .about-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 168, 67, 0.04) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .about-image .about-circle i {
+            font-size: 6rem;
+            color: rgba(212, 168, 67, 0.1);
+        }
+
+        /* ============================================================
+           MISSION & VISION
+           ============================================================ */
+        .mission-section {
+            padding: 60px 40px 80px;
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+        }
+
+        .mission-section .section-label {
+            font-size: 0.6rem;
+            letter-spacing: 6px;
+            color: #D4A843;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+        }
+
+        .mission-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #F5F0E8;
+            margin-bottom: 10px;
+        }
+
+        .mission-section h2 span {
+            color: #D4A843;
+        }
+
+        .mission-section .sub-label {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.15);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 35px 30px;
+            text-align: center;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .mission-card:hover {
+            border-color: rgba(212, 168, 67, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .mission-card .mission-icon {
+            font-size: 2.5rem;
+            color: #D4A843;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .mission-card h3 {
+            font-size: 1.2rem;
+            color: #F5F0E8;
+            margin-bottom: 10px;
+        }
+
+        .mission-card p {
+            color: rgba(245, 240, 232, 0.4);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* ============================================================
+           TEAM SECTION
+           ============================================================ */
+        .team-section {
+            padding: 60px 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-section .section-label {
+            font-size: 0.6rem;
+            letter-spacing: 6px;
+            color: #D4A843;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+        }
+
+        .team-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #F5F0E8;
+            margin-bottom: 10px;
+        }
+
+        .team-section h2 span {
+            color: #D4A843;
+        }
+
+        .team-section .sub-label {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.15);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .team-card:hover {
+            border-color: rgba(212, 168, 67, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .team-card .team-avatar {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .team-card h4 {
+            font-size: 1.1rem;
+            color: #F5F0E8;
+        }
+
+        .team-card .team-role {
+            font-size: 0.75rem;
+            color: #D4A843;
+            margin-top: 5px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .team-card .team-desc {
+            font-size: 0.8rem;
+            color: rgba(245, 240, 232, 0.3);
+            margin-top: 10px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           STATS SECTION
+           ============================================================ */
+        .stats-section {
+            padding: 60px 40px 80px;
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .stats-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .stats-card:hover {
+            border-color: rgba(212, 168, 67, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .stats-card .stats-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #D4A843;
+            font-weight: 900;
+        }
+
+        .stats-card .stats-label {
+            font-size: 0.85rem;
+            color: rgba(245, 240, 232, 0.3);
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            text-align: center;
+            padding: 50px 20px 30px;
+            border-top: 1px solid rgba(212, 168, 67, 0.03);
+            background: rgba(10, 26, 10, 0.5);
+        }
+
+        .footer .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #F5F0E8;
+            letter-spacing: 4px;
+        }
+
+        .footer .logo span {
+            color: #D4A843;
+        }
+
+        .footer p {
+            color: rgba(245, 240, 232, 0.1);
+            font-size: 0.8rem;
+            font-weight: 300;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer .social-icons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer .social-icons a {
+            color: rgba(245, 240, 232, 0.08);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer .social-icons a:hover {
+            color: #D4A843;
+            transform: translateY(-3px);
+        }
+
+        .footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer .footer-links a {
+            color: rgba(245, 240, 232, 0.1);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .footer .footer-links a:hover {
+            color: #D4A843;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 26, 10, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 20px 30px;
+                gap: 5px;
+                border-bottom: 1px solid rgba(212, 168, 67, 0.04);
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                0% { opacity: 0; transform: translateY(-10px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 16px;
+                width: 100%;
+                border-radius: 10px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a:hover {
+                background: rgba(212, 168, 67, 0.06);
+                padding-left: 20px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .nav-container {
+                padding: 14px 20px;
+            }
+
+            .nav-logo {
+                font-size: 1.4rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .mission-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-image .about-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .about-image .about-circle i {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-logo {
+                font-size: 1.2rem;
+                gap: 8px;
+            }
+            .nav-logo i {
+                font-size: 1rem;
+            }
+
+            .nav-search-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.8rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .page-header {
+                padding: 120px 20px 40px;
+            }
+
+            .page-header .bismillah {
+                font-size: 2.2rem;
+            }
+
+            .about-section h2 {
+                font-size: 2rem;
+            }
+
+            .mission-section h2 {
+                font-size: 2rem;
+            }
+
+            .team-section h2 {
+                font-size: 2rem;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-text {
+                font-size: 0.9rem;
+            }
+
+            .about-image .about-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .about-image .about-circle i {
+                font-size: 3rem;
+            }
+
+            .search-container input {
+                font-size: 0.8rem;
+                padding: 12px 12px;
+            }
+
+            .search-container {
+                padding: 0 14px;
+                margin: 0 15px;
+            }
+
+            .search-bar.active {
+                max-height: 70px;
+                padding: 12px 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1>Eman<span>verse</span></h1>
+            <p class="subtitle">✦ ABOUT US ✦</p>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-mosque"></i>
+                Eman<span>verse</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="quran.html"><i class="fas fa-quran"></i> Quran</a></li>
+                <li><a href="hadith.html"><i class="fas fa-hadith"></i> Hadith</a></li>
+                <li><a href="prophets.html"><i class="fas fa-users"></i> Prophets</a></li>
+                <li><a href="articles.html"><i class="fas fa-newspaper"></i> Articles</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                
+                <a href="about.html" class="nav-cta">Learn More</a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+     
+    </nav>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="bismillah">﷽</div>
+        <h1>About <span>Emanverse</span></h1>
+        <p>Discover the vision and mission behind your digital Islamic sanctuary.</p>
+    </section>
+
+    <!-- ============================================================
+    ABOUT SECTION
+    ============================================================ -->
+    <section class="about-section" id="about">
+        <span class="section-label">✦ Who We Are</span>
+        <h2>Our <span>Story</span></h2>
+        <p class="sub-label">✦ A JOURNEY OF FAITH AND KNOWLEDGE ✦</p>
+
+        <div class="about-grid">
+            <div class="about-text" data-aos="fade-right">
+                <p>
+                    <span class="highlight">Emanverse</span> is a digital sanctuary created for believers seeking 
+                    authentic Islamic knowledge and spiritual growth. Our platform brings together the 
+                    timeless wisdom of the Quran, the teachings of the Prophet ﷺ, and the stories of the 
+                    Prophets in one unified space.
+                </p>
+                <p>
+                    We believe that faith is a journey, and <span class="highlight">Emanverse</span> is designed 
+                    to be your companion on this path. Whether you are reading the Quran, studying Hadith, 
+                    learning about the Prophets, or reflecting on Islamic articles, we aim to provide a 
+                    seamless and enriching experience.
+                </p>
+                <p>
+                    Our mission is to make Islamic knowledge accessible, engaging, and meaningful for 
+                    Muslims around the world. <span class="highlight">"Come Back to Allah"</span> — this is the 
+                    heart of everything we do.
+                </p>
+            </div>
+            <div class="about-image" data-aos="fade-left">
+                <div class="about-circle">
+                    <i class="fas fa-mosque"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MISSION & VISION
+    ============================================================ -->
+    <section class="mission-section" id="mission">
+        <span class="section-label">✦ Our Purpose</span>
+        <h2>Mission & <span>Vision</span></h2>
+        <p class="sub-label">✦ GUIDING LIGHT FOR THE UMMAH ✦</p>
+
+        <div class="mission-grid">
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="mission-icon">🕌</span>
+                <h3>Authentic Knowledge</h3>
+                <p>We provide authentic Islamic knowledge from the Quran, Hadith, and Islamic tradition.</p>
+            </div>
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="200">
+                <span class="mission-icon">💖</span>
+                <h3>Spiritual Growth</h3>
+                <p>Our content is designed to inspire spiritual growth and deepen your connection with Allah.</p>
+            </div>
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="300">
+                <span class="mission-icon">🌍</span>
+                <h3>Global Access</h3>
+                <p>Making Islamic knowledge accessible to Muslims around the world, anytime and anywhere.</p>
+            </div>
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="400">
+                <span class="mission-icon">🤝</span>
+                <h3>Community Building</h3>
+                <p>Creating a space where believers can share, reflect, and grow together in faith.</p>
+            </div>
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="500">
+                <span class="mission-icon">📖</span>
+                <h3>Quran Centered</h3>
+                <p>Everything we do is centered around the Quran and the teachings of Prophet Muhammad ﷺ.</p>
+            </div>
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="600">
+                <span class="mission-icon">✨</span>
+                <h3>Excellence</h3>
+                <p>Striving for excellence in design, content, and user experience to serve the Ummah.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    STATS SECTION
+    ============================================================ -->
+    <section class="stats-section" id="stats">
+        <div class="stats-grid">
+            <div class="stats-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stats-number" id="statQuran">114</div>
+                <div class="stats-label">Quran Surahs</div>
+            </div>
+            <div class="stats-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stats-number" id="statHadith">6</div>
+                <div class="stats-label">Hadith Books</div>
+            </div>
+            <div class="stats-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stats-number" id="statProphets">25</div>
+                <div class="stats-label">Prophets Mentioned</div>
+            </div>
+            <div class="stats-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="stats-number" id="statNames">99</div>
+                <div class="stats-label">Names of Allah</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    TEAM SECTION
+    ============================================================ -->
+    <section class="team-section" id="team">
+        <span class="section-label">✦ Behind Emanverse</span>
+        <h2>Our <span>Team</span></h2>
+        <p class="sub-label">✦ DEDICATED TO SERVE THE UMMAH ✦</p>
+
+        <div class="team-grid">
+            <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="team-avatar">👨‍💻</span>
+                <h4>Abdul Hadi Khan</h4>
+                <div class="team-role">Lead Developer</div>
+                <div class="team-desc">Passionate about building digital platforms for Islamic knowledge.</div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                <span class="team-avatar">👨‍🎓</span>
+                <h4>Wasi Hussain Farooqi</h4>
+                <div class="team-role">Content Curator</div>
+                <div class="team-desc">Islamic scholar with a focus on Quranic studies and Tafsir.</div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                <span class="team-avatar">👨‍🎓</span>
+                <h4>Taha Shahid</h4>
+                <div class="team-role">Hadith Specialist</div>
+                <div class="team-desc">Expert in Hadith sciences and Islamic jurisprudence.</div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="400">
+                <span class="team-avatar">👩‍🎨</span>
+                <h4>Inam Khan</h4>
+                <div class="team-role">UI/UX Designer</div>
+                <div class="team-desc">Creating beautiful and meaningful digital experiences.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="logo">Eman<span>verse</span></div>
+        <p>✦ Premium Islamic Knowledge Hub ✦</p>
+        
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="quran.html">Quran</a>
+            <a href="hadith.html">Hadith</a>
+            <a href="prophets.html">Prophets</a>
+            <a href="99names.html">99 Names</a>
+            <a href="articles.html">Articles</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        
+        <p style="margin-top:25px; font-size:0.65rem; color:rgba(245,240,232,0.06); letter-spacing:2px;">
+            © 2026 Emanverse. Made with <i class="fas fa-heart" style="color:#D4A843;"></i> for the Ummah
+        </p>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ===== LOADING =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ===== AOS =====
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 50,
+            mirror: true
+        });
+
+        // ===== NAVBAR =====
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function toggleSearch() {
+            const bar = document.getElementById('searchBar');
+            bar.classList.toggle('active');
+            if (bar.classList.contains('active')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function closeSearch() {
+            document.getElementById('searchBar').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeSearch();
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ============================================================
+        // ANIMATED STATS COUNTER
+        // ============================================================
+        function animateStats() {
+            const stats = [
+                { id: 'statQuran', target: 114 },
+                { id: 'statHadith', target: 6 },
+                { id: 'statProphets', target: 25 },
+                { id: 'statNames', target: 99 }
+            ];
+
+            stats.forEach(stat => {
+                const el = document.getElementById(stat.id);
+                if (!el) return;
+                
+                let current = 0;
+                const increment = Math.ceil(stat.target / 60);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        current = stat.target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = current;
+                }, 25);
+            });
+        }
+
+        // Run stats animation when stats section is visible
+        const statsSection = document.getElementById('stats');
+        let statsAnimated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    statsAnimated = true;
+                    animateStats();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // ============================================================
+        // CONSOLE
+        // ============================================================
+        console.log('%c✦ EMANVERSE - ABOUT PAGE ✦', 'font-size:24px; font-weight:bold; color:#D4A843;');
+        console.log('%c🕌 Your Digital Islamic Sanctuary', 'font-size:14px; color:#F5F0E8;');
+        console.log('%c💖 Mission: Serve the Ummah', 'font-size:12px; color:rgba(212,168,67,0.5);');
+        console.log('%c🤲 May Allah bless our efforts!', 'font-size:12px; color:rgba(245,240,232,0.3);');
+    </script>
+</body>
+</html>

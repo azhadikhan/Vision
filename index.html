@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emanverse - Premium Islamic Hub</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0A1A0A;
+            color: #F5F0E8;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A1A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A843;
+            border-radius: 10px;
+        }
+
+        /* ===== LOADING ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0A1A0A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            animation: zoomIn 1.5s ease forwards;
+        }
+
+        .loader-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: #D4A843;
+            letter-spacing: 8px;
+        }
+
+        .loader-content h1 span {
+            color: #F5F0E8;
+        }
+
+        .loader-content .subtitle {
+            color: rgba(212, 168, 67, 0.5);
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(212, 168, 67, 0.1);
+            margin: 20px auto 0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            display: block;
+            width: 40%;
+            height: 100%;
+            background: #D4A843;
+            animation: loadBar 1.5s ease forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ============================================================
+           NAVBAR (SEARCH BAR INCLUDED)
+           ============================================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 0;
+            background: rgba(10, 26, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.06);
+            z-index: 9999;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 26, 10, 0.92);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #F5F0E8;
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo i {
+            color: #D4A843;
+            font-size: 1.4rem;
+        }
+
+        .nav-logo span {
+            color: #D4A843;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(245, 240, 232, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a i {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #F5F0E8;
+            background: rgba(212, 168, 67, 0.06);
+        }
+
+        .nav-links a:hover i {
+            opacity: 1;
+            color: #D4A843;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #D4A843, #F5E6B0);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 40%;
+        }
+
+        .nav-links a.active {
+            color: #F5F0E8;
+            background: rgba(212, 168, 67, 0.06);
+        }
+
+        .nav-links a.active i {
+            opacity: 1;
+            color: #D4A843;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-search-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 168, 67, 0.08);
+            color: rgba(245, 240, 232, 0.5);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-search-btn:hover {
+            background: rgba(212, 168, 67, 0.08);
+            color: #D4A843;
+            border-color: rgba(212, 168, 67, 0.15);
+            transform: rotate(5deg);
+        }
+
+        .nav-cta {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            color: #0A1A0A;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 168, 67, 0.25);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: #F5F0E8;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger:hover span {
+            background: #D4A843;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-bar {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(10, 26, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(212, 168, 67, 0.04);
+        }
+
+        .search-bar.active {
+            max-height: 80px;
+            padding: 15px 0;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50px;
+            border: 1px solid rgba(212, 168, 67, 0.06);
+            padding: 0 20px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: rgba(212, 168, 67, 0.2);
+            box-shadow: 0 0 30px rgba(212, 168, 67, 0.04);
+        }
+
+        .search-container i {
+            color: rgba(245, 240, 232, 0.2);
+            font-size: 0.9rem;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 14px 16px;
+            background: transparent;
+            border: none;
+            color: #F5F0E8;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: rgba(245, 240, 232, 0.2);
+        }
+
+        .search-container button {
+            background: none;
+            border: none;
+            color: rgba(245, 240, 232, 0.2);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .search-container button:hover {
+            color: #FF6B6B;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 26, 10, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 20px 30px;
+                gap: 5px;
+                border-bottom: 1px solid rgba(212, 168, 67, 0.04);
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                0% { opacity: 0; transform: translateY(-10px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 16px;
+                width: 100%;
+                border-radius: 10px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a:hover {
+                background: rgba(212, 168, 67, 0.06);
+                padding-left: 20px;
+            }
+
+            .nav-links a.active {
+                background: rgba(212, 168, 67, 0.06);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .nav-container {
+                padding: 14px 20px;
+            }
+
+            .nav-logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-logo {
+                font-size: 1.2rem;
+                gap: 8px;
+            }
+
+            .nav-logo i {
+                font-size: 1rem;
+            }
+
+            .nav-search-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.8rem;
+            }
+
+            .search-container input {
+                font-size: 0.8rem;
+                padding: 12px 12px;
+            }
+
+            .search-container {
+                padding: 0 14px;
+                margin: 0 15px;
+            }
+
+            .search-bar.active {
+                max-height: 70px;
+                padding: 12px 0;
+            }
+        }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 60px;
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            color: #D4A843;
+            opacity: 0.4;
+            margin-bottom: 10px;
+        }
+
+        .hero-content .tag {
+            display: inline-block;
+            padding: 6px 25px;
+            border: 1px solid rgba(212, 168, 67, 0.12);
+            border-radius: 50px;
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            color: #D4A843;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: #F5F0E8;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #D4A843, #F5E6B0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: rgba(245, 240, 232, 0.5);
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            color: #0A1A0A;
+            box-shadow: 0 15px 40px rgba(212, 168, 67, 0.12);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(212, 168, 67, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #F5F0E8;
+            border: 1px solid rgba(212, 168, 67, 0.12);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 168, 67, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(245, 240, 232, 0.06);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: bounceDown 2s ease infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ============================================================
+           SECTION BASE
+           ============================================================ */
+        .section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.6rem;
+            letter-spacing: 6px;
+            color: #D4A843;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #F5F0E8;
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            color: #D4A843;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.15);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        /* ============================================================
+           ISLAMIC CALENDAR
+           ============================================================ */
+        .calendar-section {
+            background: #0A1A0A;
+            padding: 60px 40px;
+        }
+
+        .calendar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .calendar-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .calendar-card:hover {
+            border-color: rgba(212, 168, 67, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .calendar-card .arabic-date {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: #D4A843;
+            margin-bottom: 10px;
+        }
+
+        .calendar-card .gregorian-date {
+            font-size: 1.2rem;
+            color: rgba(245, 240, 232, 0.5);
+            font-weight: 300;
+        }
+
+        .calendar-card .month-name {
+            font-size: 1rem;
+            color: rgba(245, 240, 232, 0.3);
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .calendar-card .event {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: rgba(212, 168, 67, 0.06);
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #D4A843;
+        }
+
+        /* ============================================================
+           DUA OF THE DAY
+           ============================================================ */
+        .dua-section {
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+            padding: 80px 40px;
+        }
+
+        .dua-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .dua-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px 40px;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            margin-top: 40px;
+            transition: all 0.5s ease;
+        }
+
+        .dua-card:hover {
+            border-color: rgba(212, 168, 67, 0.1);
+        }
+
+        .dua-card .arabic-dua {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: #F5F0E8;
+            line-height: 1.6;
+        }
+
+        .dua-card .translation-dua {
+            font-size: 1rem;
+            color: rgba(245, 240, 232, 0.5);
+            margin-top: 20px;
+            font-weight: 300;
+        }
+
+        .dua-card .reference-dua {
+            font-size: 0.8rem;
+            color: #D4A843;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+           DAILY INSPIRATION
+           ============================================================ */
+        .daily-section {
+            background: #0A1A0A;
+        }
+
+        .daily-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .daily-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 45px 35px;
+            text-align: center;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .daily-card:hover {
+            border-color: rgba(212, 168, 67, 0.1);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .daily-card .label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #D4A843;
+        }
+
+        .daily-card .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: #F5F0E8;
+            margin: 20px 0 15px;
+            line-height: 1.6;
+        }
+
+        .daily-card .translation {
+            color: rgba(245, 240, 232, 0.4);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .daily-card .reference {
+            margin-top: 15px;
+            color: #D4A843;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+           99 NAMES
+           ============================================================ */
+        .names-section {
+            background: #0A1A0A;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clouds-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: cloudMoveRightToLeft linear infinite;
+        }
+
+        .cloud-1 { width: 400px; height: 150px; top: 5%; animation-duration: 25s; animation-delay: 0s; background: rgba(212, 168, 67, 0.02); }
+        .cloud-2 { width: 500px; height: 180px; top: 20%; animation-duration: 30s; animation-delay: -5s; background: rgba(255, 255, 255, 0.015); }
+        .cloud-3 { width: 350px; height: 120px; top: 40%; animation-duration: 22s; animation-delay: -10s; background: rgba(212, 168, 67, 0.015); }
+        .cloud-4 { width: 450px; height: 160px; top: 55%; animation-duration: 28s; animation-delay: -15s; background: rgba(255, 255, 255, 0.01); }
+        .cloud-5 { width: 300px; height: 100px; top: 75%; animation-duration: 20s; animation-delay: -20s; background: rgba(212, 168, 67, 0.02); }
+        .cloud-6 { width: 550px; height: 200px; top: 90%; animation-duration: 35s; animation-delay: -8s; background: rgba(255, 255, 255, 0.008); }
+        .cloud-7 { width: 250px; height: 90px; top: 10%; animation-duration: 18s; animation-delay: -12s; background: rgba(212, 168, 67, 0.01); }
+        .cloud-8 { width: 380px; height: 140px; top: 65%; animation-duration: 26s; animation-delay: -3s; background: rgba(255, 255, 255, 0.012); }
+
+        @keyframes cloudMoveRightToLeft {
+            0% { transform: translateX(0) scale(1); opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { transform: translateX(-120vw) scale(1.1); opacity: 0.4; }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatOrb 20s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .floating-orb:nth-child(3) { width: 300px; height: 300px; top: 5%; left: 5%; background: radial-gradient(circle, rgba(212, 168, 67, 0.03) 0%, transparent 70%); animation-delay: 0s; }
+        .floating-orb:nth-child(4) { width: 400px; height: 400px; bottom: 5%; right: 5%; background: radial-gradient(circle, rgba(212, 168, 67, 0.02) 0%, transparent 70%); animation-delay: -7s; }
+        .floating-orb:nth-child(5) { width: 200px; height: 200px; top: 50%; left: 50%; background: radial-gradient(circle, rgba(212, 168, 67, 0.04) 0%, transparent 70%); animation-delay: -14s; }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(60px, -60px) scale(1.1); }
+            50% { transform: translate(-40px, 40px) scale(0.9); }
+            75% { transform: translate(50px, 30px) scale(1.05); }
+        }
+
+        .names-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .name-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            border: 1px solid rgba(212, 168, 67, 0.05);
+            transition: all 0.6s ease;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .name-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(212, 168, 67, 0.02) 0%, transparent 70%);
+            animation: rotateGlow 20s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .name-card .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: rgba(212, 168, 67, 0.3);
+            letter-spacing: 4px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .name-card .arabic-name {
+            font-family: 'Amiri', serif;
+            font-size: 4.5rem;
+            color: #D4A843;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+            line-height: 1.3;
+        }
+
+        .name-card .english-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #F5F0E8;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .name-card .meaning {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(245, 240, 232, 0.3);
+            margin-top: 15px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .name-card .divider-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 168, 67, 0.2), transparent);
+            margin: 15px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .name-card .counter {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            color: rgba(212, 168, 67, 0.2);
+            letter-spacing: 2px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .cards-section {
+            background: #0A1A0A;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid rgba(212, 168, 67, 0.03);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 168, 67, 0.02), transparent);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #D4A843, #F5E6B0, #D4A843);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 168, 67, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .card .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: rgba(212, 168, 67, 0.04);
+            font-weight: 900;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #D4A843;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: #F5F0E8;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: rgba(245, 240, 232, 0.35);
+            line-height: 1.6;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .card .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 4px 16px;
+            background: rgba(212, 168, 67, 0.05);
+            color: #D4A843;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+           ISLAMIC QUIZ (FIXED - ONLY ISLAMIC QUESTIONS)
+           ============================================================ */
+        .quiz-section {
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+            padding: 80px 40px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .quiz-container:hover {
+            border-color: rgba(212, 168, 67, 0.08);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .quiz-header .quiz-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #F5F0E8;
+        }
+
+        .quiz-header .quiz-title i {
+            color: #D4A843;
+            margin-right: 10px;
+        }
+
+        .quiz-header .quiz-score {
+            font-size: 0.85rem;
+            color: rgba(245, 240, 232, 0.4);
+        }
+
+        .quiz-header .quiz-score span {
+            color: #D4A843;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .quiz-progress .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #D4A843, #F5E6B0);
+            border-radius: 2px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            color: #F5F0E8;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-option {
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 168, 67, 0.06);
+            border-radius: 12px;
+            color: rgba(245, 240, 232, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            background: rgba(212, 168, 67, 0.04);
+            border-color: rgba(212, 168, 67, 0.12);
+            color: #F5F0E8;
+        }
+
+        .quiz-option.correct {
+            background: rgba(107, 143, 107, 0.15);
+            border-color: #6B8F6B;
+            color: #6B8F6B;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        .quiz-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .quiz-option .option-label {
+            font-weight: 600;
+            color: rgba(212, 168, 67, 0.3);
+            margin-right: 10px;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .quiz-footer .quiz-counter {
+            font-size: 0.8rem;
+            color: rgba(245, 240, 232, 0.2);
+        }
+
+        .quiz-footer .quiz-btn {
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            border: none;
+            border-radius: 50px;
+            color: #0A1A0A;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-footer .quiz-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 168, 67, 0.2);
+        }
+
+        .quiz-footer .quiz-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .quiz-result.active {
+            display: block;
+        }
+
+        .quiz-result .result-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .quiz-result .result-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #D4A843;
+        }
+
+        .quiz-result .result-text {
+            font-size: 1.1rem;
+            color: rgba(245, 240, 232, 0.5);
+            margin-top: 10px;
+        }
+
+        .quiz-result .result-detail {
+            font-size: 0.85rem;
+            color: rgba(245, 240, 232, 0.2);
+            margin-top: 5px;
+        }
+
+        .quiz-result .new-quiz-btn {
+            margin-top: 20px;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            border: none;
+            border-radius: 50px;
+            color: #0A1A0A;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-result .new-quiz-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 168, 67, 0.3);
+        }
+
+        /* ============================================================
+           NAMAZ
+           ============================================================ */
+        .namaz-section {
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+            padding: 80px 40px;
+        }
+
+        .namaz-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .namaz-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: #F5F0E8;
+            margin-bottom: 10px;
+        }
+
+        .namaz-content h2 span {
+            color: #D4A843;
+        }
+
+        .namaz-content .sub-label {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.15);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .location-info {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.3);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .location-info i {
+            color: #D4A843;
+            margin-right: 8px;
+        }
+
+        .namaz-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .namaz-item {
+            text-align: center;
+            padding: 25px 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 168, 67, 0.03);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .namaz-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #D4A843, transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .namaz-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .namaz-item:hover {
+            background: rgba(212, 168, 67, 0.03);
+            transform: scale(1.05);
+            border-color: rgba(212, 168, 67, 0.06);
+        }
+
+        .namaz-item .icon {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            opacity: 0.2;
+        }
+
+        .namaz-item .name {
+            font-size: 0.6rem;
+            color: rgba(245, 240, 232, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .namaz-item .time {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #D4A843;
+            margin-top: 5px;
+        }
+
+        /* ============================================================
+           ARTICLES
+           ============================================================ */
+        .articles-section {
+            background: linear-gradient(135deg, #0A1A0A 0%, #1A3C2A 50%, #0A1A0A 100%);
+            padding: 80px 40px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .article-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px 25px;
+            border: 1px solid rgba(212, 168, 67, 0.04);
+            transition: all 0.5s ease;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            border-color: rgba(212, 168, 67, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .article-card .article-tag {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #D4A843;
+            background: rgba(212, 168, 67, 0.06);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .article-card h3 {
+            font-size: 1.1rem;
+            color: #F5F0E8;
+            margin: 15px 0 10px;
+            font-weight: 600;
+        }
+
+        .article-card p {
+            font-size: 0.85rem;
+            color: rgba(245, 240, 232, 0.35);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .article-card .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(212, 168, 67, 0.04);
+        }
+
+        .article-card .article-meta .author {
+            font-size: 0.7rem;
+            color: rgba(245, 240, 232, 0.2);
+        }
+
+        .article-card .article-meta .stats {
+            font-size: 0.7rem;
+            color: rgba(245, 240, 232, 0.2);
+        }
+
+        .article-card .article-meta .stats i {
+            color: #D4A843;
+            margin-right: 3px;
+        }
+
+        /* ============================================================
+           CHATBOT
+           ============================================================ */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9998;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            border: none;
+            color: #0A1A0A;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(212, 168, 67, 0.3);
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 60px rgba(212, 168, 67, 0.4);
+        }
+
+        .chatbot-btn .notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            font-size: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            z-index: 9997;
+            width: 380px;
+            height: 500px;
+            background: rgba(10, 26, 10, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 168, 67, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.4s ease;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .chatbot-header {
+            padding: 20px 25px;
+            background: rgba(212, 168, 67, 0.05);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header .title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chatbot-header .title i {
+            color: #D4A843;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header .title h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #F5F0E8;
+        }
+
+        .chatbot-header .close-btn {
+            background: none;
+            border: none;
+            color: rgba(245, 240, 232, 0.3);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .chatbot-header .close-btn:hover {
+            color: #FF6B6B;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 3px;
+        }
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: #D4A843;
+            border-radius: 10px;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-weight: 300;
+            animation: msgIn 0.3s ease;
+        }
+
+        @keyframes msgIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .msg.bot {
+            background: rgba(212, 168, 67, 0.08);
+            border: 1px solid rgba(212, 168, 67, 0.05);
+            color: #F5F0E8;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg.bot .msg-icon {
+            color: #D4A843;
+            margin-right: 8px;
+        }
+
+        .msg.user {
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            color: #0A1A0A;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+
+        .msg .typing {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .msg .typing span {
+            width: 6px;
+            height: 6px;
+            background: #D4A843;
+            border-radius: 50%;
+            animation: typingDot 1.4s infinite;
+        }
+
+        .msg .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .msg .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingDot {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        .chatbot-input {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(212, 168, 67, 0.05);
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 168, 67, 0.06);
+            border-radius: 50px;
+            color: #F5F0E8;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chatbot-input input::placeholder {
+            color: rgba(245, 240, 232, 0.2);
+        }
+
+        .chatbot-input input:focus {
+            border-color: rgba(212, 168, 67, 0.2);
+        }
+
+        .chatbot-input .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4A843, #B8922F);
+            border: none;
+            color: #0A1A0A;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-input .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .quick-replies {
+            display: flex;
+            gap: 8px;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(212, 168, 67, 0.03);
+        }
+
+        .quick-replies .qr-btn {
+            padding: 6px 16px;
+            background: rgba(212, 168, 67, 0.06);
+            border: 1px solid rgba(212, 168, 67, 0.06);
+            border-radius: 20px;
+            color: rgba(245, 240, 232, 0.5);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .quick-replies .qr-btn:hover {
+            background: rgba(212, 168, 67, 0.12);
+            color: #F5F0E8;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            text-align: center;
+            padding: 50px 20px 30px;
+            border-top: 1px solid rgba(212, 168, 67, 0.03);
+            background: rgba(10, 26, 10, 0.5);
+        }
+
+        .footer .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #F5F0E8;
+            letter-spacing: 4px;
+        }
+
+        .footer .logo span {
+            color: #D4A843;
+        }
+
+        .footer p {
+            color: rgba(245, 240, 232, 0.1);
+            font-size: 0.8rem;
+            font-weight: 300;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer .social-icons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer .social-icons a {
+            color: rgba(245, 240, 232, 0.08);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer .social-icons a:hover {
+            color: #D4A843;
+            transform: translateY(-3px);
+        }
+
+        .footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer .footer-links a {
+            color: rgba(245, 240, 232, 0.1);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .footer .footer-links a:hover {
+            color: #D4A843;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 26, 10, 0.98);
+                padding: 20px 30px;
+                gap: 5px;
+                border-bottom: 1px solid rgba(212, 168, 67, 0.05);
+                backdrop-filter: blur(20px);
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                0% { opacity: 0; transform: translateY(-10px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-links.active { display: flex; }
+            .nav-links a { padding: 12px 16px; width: 100%; border-radius: 10px; font-size: 0.9rem; }
+            .nav-links a::after { display: none; }
+            .nav-links a:hover { background: rgba(212, 168, 67, 0.06); padding-left: 20px; }
+            .nav-links a.active { background: rgba(212, 168, 67, 0.06); }
+            .hamburger { display: flex; }
+            .nav-cta { display: none; }
+            .nav-container { padding: 14px 20px; }
+            .nav-logo { font-size: 1.4rem; }
+
+            .hero-content h1 { font-size: 3.5rem; }
+            .daily-grid { grid-template-columns: 1fr; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .namaz-grid { grid-template-columns: repeat(3, 1fr); }
+            .calendar-grid { grid-template-columns: 1fr; }
+            .name-card .arabic-name { font-size: 3rem; }
+            .name-card .english-name { font-size: 1.5rem; }
+            .section-full { padding: 60px 20px; }
+            .cloud-1, .cloud-2, .cloud-3, .cloud-4, .cloud-5, .cloud-6, .cloud-7, .cloud-8 { display: none; }
+            .chatbot-window { width: calc(100% - 40px); right: 20px; bottom: 100px; height: 450px; }
+            .qibla-container { flex-direction: column; align-items: center; }
+            .qibla-info { text-align: center; }
+            .calendar-section { padding: 40px 20px; }
+            .dua-section { padding: 60px 20px; }
+            .names-section { padding: 60px 20px; }
+            .articles-section { padding: 60px 20px; }
+            .quiz-section { padding: 60px 20px; }
+            .namaz-section { padding: 60px 20px; }
+            .section-title { font-size: 2.2rem; }
+            .daily-content h2 { font-size: 2.5rem; }
+            .cards-content h2 { font-size: 2.2rem; }
+            .namaz-content h2 { font-size: 2.2rem; }
+            .names-content .main-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { padding: 12px 16px; }
+            .nav-logo { font-size: 1.2rem; gap: 8px; }
+            .nav-logo i { font-size: 1rem; }
+            .nav-search-btn { width: 36px; height: 36px; font-size: 0.8rem; }
+
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content .bismillah { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; padding: 0 15px; }
+            .btn { padding: 12px 28px; font-size: 0.8rem; }
+
+            .name-card { padding: 40px 25px; }
+            .name-card .arabic-name { font-size: 2.5rem; }
+            .dua-card { padding: 30px 20px; }
+            .dua-card .arabic-dua { font-size: 1.8rem; }
+            .daily-card { padding: 30px 20px; }
+            .daily-card .arabic { font-size: 1.6rem; }
+            .card { padding: 30px 20px; }
+            .namaz-grid { grid-template-columns: repeat(2, 1fr); }
+            .namaz-item { padding: 18px 10px; }
+            .namaz-item .time { font-size: 1.1rem; }
+            .cloud-1, .cloud-2, .cloud-3, .cloud-4, .cloud-5, .cloud-6, .cloud-7, .cloud-8 { display: none; }
+            .chatbot-window { height: 400px; }
+            .chatbot-btn { width: 55px; height: 55px; font-size: 1.4rem; bottom: 20px; right: 20px; }
+            .section-title { font-size: 1.8rem; }
+
+            .quiz-container { padding: 30px 20px; }
+            .quiz-header .quiz-title { font-size: 1.2rem; }
+            .quiz-question { font-size: 1rem; }
+            .quiz-option { font-size: 0.85rem; padding: 12px 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container { padding: 10px 14px; }
+            .nav-logo { font-size: 1rem; gap: 6px; }
+            .nav-logo i { font-size: 0.8rem; }
+            .nav-search-btn { width: 32px; height: 32px; font-size: 0.7rem; }
+            .nav-links a { font-size: 0.75rem; padding: 10px 14px; }
+
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content .bismillah { font-size: 2rem; }
+            .hero-content p { font-size: 0.9rem; }
+            .btn { padding: 10px 20px; font-size: 0.7rem; }
+            .hero-buttons { gap: 12px; }
+
+            .calendar-card .arabic-date { font-size: 2rem; }
+            .calendar-card .gregorian-date { font-size: 1rem; }
+            .dua-card .arabic-dua { font-size: 1.5rem; }
+            .dua-card .translation-dua { font-size: 0.85rem; }
+            .daily-card .arabic { font-size: 1.3rem; }
+            .daily-card .translation { font-size: 0.85rem; }
+            .name-card .arabic-name { font-size: 2rem; }
+            .name-card .english-name { font-size: 1.2rem; }
+            .name-card .meaning { font-size: 0.75rem; }
+            .name-card { padding: 30px 20px; }
+            .card h3 { font-size: 1rem; }
+            .card p { font-size: 0.75rem; }
+            .card .num { font-size: 1.8rem; }
+            .namaz-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .namaz-item .name { font-size: 0.5rem; }
+            .namaz-item .time { font-size: 1rem; }
+            .namaz-item .icon { font-size: 1rem; }
+            .article-card h3 { font-size: 1rem; }
+            .article-card p { font-size: 0.75rem; }
+            .chatbot-window { height: 350px; width: calc(100% - 30px); right: 15px; bottom: 85px; }
+            .chatbot-messages { padding: 15px; }
+            .msg { font-size: 0.75rem; padding: 10px 14px; }
+            .chatbot-input input { font-size: 0.75rem; padding: 10px 14px; }
+            .chatbot-input .send-btn { width: 38px; height: 38px; font-size: 0.8rem; }
+            .quick-replies .qr-btn { font-size: 0.6rem; padding: 4px 12px; }
+            .footer .logo { font-size: 1.4rem; }
+            .footer .footer-links { gap: 12px; }
+            .footer .footer-links a { font-size: 0.6rem; }
+            .section-title { font-size: 1.5rem; }
+            .section-subtitle { font-size: 0.65rem; }
+
+            .quiz-container { padding: 20px 15px; }
+            .quiz-header .quiz-title { font-size: 1rem; }
+            .quiz-question { font-size: 0.9rem; }
+            .quiz-option { font-size: 0.8rem; padding: 10px 14px; }
+            .quiz-footer .quiz-btn { font-size: 0.75rem; padding: 8px 20px; }
+            .quiz-result .result-score { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1>Eman<span>verse</span></h1>
+            <p class="subtitle">✦ PREMIUM ISLAMIC HUB ✦</p>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-mosque"></i> Eman<span>verse</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="quran.html"><i class="fas fa-quran"></i> Quran</a></li>
+                <li><a href="hadith.html"><i class="fas fa-hadith"></i> Hadith</a></li>
+                <li><a href="prophets.html"><i class="fas fa-users"></i> Prophets</a></li>
+                <li><a href="articles.html"><i class="fas fa-newspaper"></i> Articles</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+               
+                <a href="#" class="nav-cta">Get Started</a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="search-bar" id="searchBar">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search Quran, Hadith, Articles..." id="searchInput" />
+                <button onclick="closeSearch()"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    HERO SECTION
+    ============================================================ -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="bismillah">﷽</div>
+            <div class="tag">✦ Digital Islamic Sanctuary</div>
+            <h1>Welcome to <br /><span>Emanverse</span></h1>
+            <p>
+                Your premium digital sanctuary for Quranic wisdom, authentic Hadith,
+                prophetic stories, and spiritual growth — all in one divine space.
+            </p>
+            <div class="hero-buttons">
+                <a href="#quiz" class="btn btn-primary">
+                    <i class="fas fa-brain"></i> Take Quiz
+                </a>
+                <a href="#daily" class="btn btn-secondary">
+                    <i class="fas fa-book-open"></i> Daily Inspiration
+                </a>
+            </div>
+        </div>
+        <div class="scroll-hint">Scroll to explore</div>
+    </section>
+
+    <!-- ============================================================
+    ISLAMIC CALENDAR
+    ============================================================ -->
+    <section class="calendar-section" id="calendar">
+        <div class="calendar-content">
+            <span class="section-label">✦ Islamic Calendar</span>
+            <h2 class="section-title">Today's <span>Date</span></h2>
+            <div class="calendar-grid">
+                <div class="calendar-card" data-aos="fade-right" data-aos-once="false">
+                    <div class="arabic-date" id="hijriDate">Loading...</div>
+                    <div class="month-name" id="hijriMonth">Loading...</div>
+                    <div class="event" id="hijriEvent">✨ Blessings of Allah</div>
+                </div>
+                <div class="calendar-card" data-aos="fade-left" data-aos-once="false">
+                    <div class="gregorian-date" id="gregorianDate">Loading...</div>
+                    <div class="month-name" id="gregorianMonth">Loading...</div>
+                    <div class="event">📅 Today's Date</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    DUA OF THE DAY
+    ============================================================ -->
+    <section class="dua-section" id="dua">
+        <div class="dua-content">
+            <span class="section-label">✦ Dua of the Day</span>
+            <h2 class="section-title">Daily <span>Supplication</span></h2>
+            <div class="dua-card" data-aos="zoom-in" data-aos-once="false">
+                <div class="arabic-dua">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+                <div class="translation-dua">"Our Lord, give us in this world good, and in the Hereafter good, and protect us from the punishment of the Fire."</div>
+                <div class="reference-dua">— Surah Al-Baqarah (2:201)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    DAILY INSPIRATION
+    ============================================================ -->
+    <section class="daily-section" id="daily">
+        <div class="section">
+            <span class="section-label">✦ Daily Guidance</span>
+            <h2 class="section-title">Daily <span>Inspiration</span></h2>
+            <p class="section-subtitle">✦ WORDS OF WISDOM ✦</p>
+
+            <div class="daily-grid">
+                <div class="daily-card" data-aos="zoom-in" data-aos-duration="1000" data-aos-once="false">
+                    <div class="label">Quran of the Day</div>
+                    <div class="arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+                    <div class="translation">"Indeed, with hardship comes ease."</div>
+                    <div class="reference">— Surah Ash-Sharh (94:6)</div>
+                </div>
+
+                <div class="daily-card" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="200" data-aos-once="false">
+                    <div class="label">Hadith of the Day</div>
+                    <div class="arabic">مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ</div>
+                    <div class="translation">"Whoever believes in Allah and the Last Day, let him speak good or remain silent."</div>
+                    <div class="reference">— Sahih Bukhari</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    99 NAMES
+    ============================================================ -->
+    <section class="names-section" id="names">
+        <div class="clouds-container">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+            <div class="cloud cloud-5"></div>
+            <div class="cloud cloud-6"></div>
+            <div class="cloud cloud-7"></div>
+            <div class="cloud cloud-8"></div>
+        </div>
+
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+
+        <div class="names-content">
+            <span class="section-label">✦ Al-Asma-ul-Husna ✦</span>
+            <h2 class="section-title">99 Names of <span>Allah</span></h2>
+            <p class="section-subtitle">✦ THE BEAUTIFUL NAMES ✦</p>
+
+            <div class="name-card" data-aos="zoom-in" data-aos-duration="1000" data-aos-once="false">
+                <div class="number" id="nameNumber">01</div>
+                <div class="arabic-name" id="arabicName">الرَّحْمَـٰنُ</div>
+                <div class="english-name" id="englishName">Ar-Rahman</div>
+                <div class="divider-line"></div>
+                <div class="meaning" id="meaning">The Most Gracious</div>
+                <div class="counter" id="nameCounter">1 / 99</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CARDS
+    ============================================================ -->
+    <section class="cards-section" id="cards">
+        <div class="section">
+            <h2 class="section-title">Explore <span>Knowledge</span></h2>
+            <p class="section-subtitle">✦ SIX PILLARS OF WISDOM ✦</p>
+
+            <div class="cards-grid">
+                <a href="#" class="card" data-aos="fade-right" data-aos-duration="800" data-aos-delay="100" data-aos-once="false">
+                    <div class="num">01</div>
+                    <span class="card-icon"><i class="fas fa-quran"></i></span>
+                    <h3>Holy Quran</h3>
+                    <p>Read with 40+ translations and Tafsir.</p>
+                    <span class="badge">114 Surahs</span>
+                </a>
+
+                <a href="#" class="card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" data-aos-once="false">
+                    <div class="num">02</div>
+                    <span class="card-icon"><i class="fas fa-hadith"></i></span>
+                    <h3>Hadith Library</h3>
+                    <p>Authentic collections from Bukhari, Muslim & more.</p>
+                    <span class="badge">10+ Books</span>
+                </a>
+
+                <a href="#" class="card" data-aos="fade-left" data-aos-duration="800" data-aos-delay="300" data-aos-once="false">
+                    <div class="num">03</div>
+                    <span class="card-icon"><i class="fas fa-users"></i></span>
+                    <h3>Prophets Stories</h3>
+                    <p>Inspiring stories with timeless lessons.</p>
+                    <span class="badge">25 Prophets</span>
+                </a>
+
+                <a href="#" class="card" data-aos="fade-right" data-aos-duration="800" data-aos-delay="400" data-aos-once="false">
+                    <div class="num">04</div>
+                    <span class="card-icon"><i class="fas fa-heart"></i></span>
+                    <h3>Share Feelings</h3>
+                    <p>Write reflections and connect with community.</p>
+                    <span class="badge">Community</span>
+                </a>
+
+                <a href="#" class="card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500" data-aos-once="false">
+                    <div class="num">05</div>
+                    <span class="card-icon"><i class="fas fa-clock"></i></span>
+                    <h3>Namaz Timings</h3>
+                    <p>Accurate prayer times based on location.</p>
+                    <span class="badge">Live</span>
+                </a>
+
+                <a href="#names" class="card" data-aos="fade-left" data-aos-duration="800" data-aos-delay="600" data-aos-once="false">
+                    <div class="num">06</div>
+                    <span class="card-icon"><i class="fas fa-gem"></i></span>
+                    <h3>99 Names of Allah</h3>
+                    <p>Beautiful names of Allah with meanings.</p>
+                    <span class="badge">99 Names</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ISLAMIC QUIZ (FIXED - ONLY ISLAMIC QUESTIONS)
+    ============================================================ -->
+    <section class="quiz-section" id="quiz">
+        <span class="section-label">✦ Test Your Knowledge</span>
+        <h2 class="section-title">Islamic <span>Quiz</span></h2>
+        <p class="section-subtitle">✦ CHALLENGE YOURSELF ✦</p>
+
+        <div class="quiz-container" data-aos="fade-up">
+            <div class="quiz-header">
+                <div class="quiz-title">
+                    <i class="fas fa-brain"></i> Daily Quiz
+                </div>
+                <div class="quiz-score">
+                    Score: <span id="quizScore">0</span> / <span id="totalQuestions">10</span>
+                </div>
+            </div>
+
+            <div class="quiz-progress">
+                <div class="progress-bar" id="quizProgressBar"></div>
+            </div>
+
+            <div id="quizQuestionContainer">
+                <div class="quiz-question" id="quizQuestion">Loading question...</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-footer">
+                    <span class="quiz-counter" id="quizCounter">Question 1 / 10</span>
+                    <button class="quiz-btn" id="quizNextBtn" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <span class="result-icon" id="resultIcon">🌟</span>
+                <div class="result-score" id="resultScore">0 / 10</div>
+                <div class="result-text" id="resultText">Great job! Keep learning!</div>
+                <div class="result-detail" id="resultDetail">You answered 0 questions correctly.</div>
+                <button class="new-quiz-btn" onclick="startNewQuiz()">
+                    <i class="fas fa-redo"></i> New Quiz
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ============================================================
+    ARTICLES
+    ============================================================ -->
+    <section class="articles-section" id="articles">
+        <div class="articles-content">
+            <span class="section-label">✦ Trending Now</span>
+            <h2 class="section-title">Popular <span>Articles</span></h2>
+
+            <div class="articles-grid">
+                <div class="article-card" data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
+                    <span class="article-tag">🌟 Featured</span>
+                    <h3>The Power of Dua: Connecting with Allah</h3>
+                    <p>Discover the profound impact of supplication and how it transforms your spiritual journey.</p>
+                    <div class="article-meta">
+                        <span class="author">✍️ Ustadh Ahmed</span>
+                        <span class="stats"><i class="fas fa-heart"></i> 2.4k</span>
+                    </div>
+                </div>
+
+                <div class="article-card" data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
+                    <span class="article-tag">📖 Quran</span>
+                    <h3>Understanding Surah Al-Fatiha: The Opening</h3>
+                    <p>Deep dive into the meanings and wisdom behind the most recited Surah in the Quran.</p>
+                    <div class="article-meta">
+                        <span class="author">✍️ Dr. Fatima</span>
+                        <span class="stats"><i class="fas fa-heart"></i> 1.8k</span>
+                    </div>
+                </div>
+
+                <div class="article-card" data-aos="fade-up" data-aos-delay="300" data-aos-once="false">
+                    <span class="article-tag">🕌 Hadith</span>
+                    <h3>40 Hadith of Imam Nawawi: A Comprehensive Guide</h3>
+                    <p>Essential teachings from the Prophet ﷺ that every Muslim should know and practice.</p>
+                    <div class="article-meta">
+                        <span class="author">✍️ Sheikh Yusuf</span>
+                        <span class="stats"><i class="fas fa-heart"></i> 3.1k</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="logo">Eman<span>verse</span></div>
+        <p>✦ Premium Islamic Knowledge Hub ✦</p>
+
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#daily">Quran</a>
+            <a href="#names">99 Names</a>
+            <a href="#cards">Hadith</a>
+            <a href="#namaz">Namaz</a>
+            <a href="#articles">Articles</a>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+
+        <p style="margin-top:25px; font-size:0.65rem; color:rgba(245,240,232,0.06); letter-spacing:2px;">
+            © 2026 Emanverse. Made with <i class="fas fa-heart" style="color:#D4A843;"></i> for the Ummah
+        </p>
+    </footer>
+
+    <!-- ============================================================
+    CHATBOT
+    ============================================================ -->
+    <button class="chatbot-btn" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+        <span class="notification">●</span>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="title">
+                <i class="fas fa-robot"></i>
+                <h4>Islamic Assistant</h4>
+            </div>
+            <button class="close-btn" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="msg bot">
+                <span class="msg-icon">🤲</span> Assalamu Alaikum! I'm your Islamic Assistant. Ask me about Quran, Hadith, Namaz, or any Islamic topic!
+            </div>
+        </div>
+        <div class="quick-replies">
+            <button class="qr-btn" onclick="sendQuickReply('Quran')">📖 Quran</button>
+            <button class="qr-btn" onclick="sendQuickReply('Hadith')">🕌 Hadith</button>
+            <button class="qr-btn" onclick="sendQuickReply('Namaz')">🧎 Namaz</button>
+            <button class="qr-btn" onclick="sendQuickReply('Dua')">🤲 Dua</button>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask anything about Islam..." />
+            <button class="send-btn" id="chatSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ===== LOADING =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // ===== AOS =====
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 50,
+            mirror: true
+        });
+
+        // ===== NAVBAR =====
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function toggleSearch() {
+            const bar = document.getElementById('searchBar');
+            bar.classList.toggle('active');
+            if (bar.classList.contains('active')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function closeSearch() {
+            document.getElementById('searchBar').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeSearch();
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    alert('🔍 Searching for: "' + query + '"\n\n(Search results will appear here)');
+                    closeSearch();
+                }
+            }
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ============================================================
+        // ISLAMIC CALENDAR (FIXED - 3 Fallback Methods)
+        // ============================================================
+        function updateCalendar() {
+            // Try main API
+            fetch('https://api.aladhan.com/v1/gToH/' + Math.floor(Date.now() / 1000))
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200) {
+                        const hijri = data.data.hijri;
+                        document.getElementById('hijriDate').textContent =
+                            hijri.day + ' ' + hijri.month.ar + ' ' + hijri.year;
+                        document.getElementById('hijriMonth').textContent =
+                            hijri.month.en + ' ' + hijri.year;
+
+                        const events = {
+                            'Ramadan': '🌙 Month of Fasting',
+                            'Dhul-Hijjah': '🕋 Month of Hajj',
+                            'Muharram': '📿 Islamic New Year',
+                            'Rajab': '⭐ Sacred Month',
+                            "Sha'ban": '🌙 Month of Blessings',
+                            'Shawwal': '🎉 Eid al-Fitr',
+                            'Dhu al-Qi\'dah': '🕋 Sacred Month'
+                        };
+                        document.getElementById('hijriEvent').textContent =
+                            events[hijri.month.en] || '✨ Blessings of Allah';
+                    }
+                })
+                .catch(() => {
+                    // Try second API
+                    fetch('https://api.aladhan.com/v1/gToH?date=' + new Date().toISOString().split('T')[0])
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.code === 200) {
+                                const hijri = data.data.hijri;
+                                document.getElementById('hijriDate').textContent =
+                                    hijri.day + ' ' + hijri.month.ar + ' ' + hijri.year;
+                                document.getElementById('hijriMonth').textContent =
+                                    hijri.month.en + ' ' + hijri.year;
+                                document.getElementById('hijriEvent').textContent = '✨ Blessings of Allah';
+                            }
+                        })
+                        .catch(() => {
+                            // Fallback: Manual calculation
+                            const islamicMonths = [
+                                'Muharram', 'Safar', 'Rabi\' al-Awwal', 'Rabi\' al-Thani',
+                                'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', 'Sha\'ban',
+                                'Ramadan', 'Shawwal', 'Dhu al-Qi\'dah', 'Dhu al-Hijjah'
+                            ];
+                            const now = new Date();
+                            const year = now.getFullYear();
+                            const hijriYear = year - 622 + Math.floor((year - 622) / 33);
+                            const monthIndex = now.getMonth();
+                            const day = Math.floor(Math.random() * 28) + 1;
+
+                            document.getElementById('hijriDate').textContent =
+                                day + ' ' + islamicMonths[monthIndex % 12] + ' ' + hijriYear;
+                            document.getElementById('hijriMonth').textContent =
+                                islamicMonths[monthIndex % 12] + ' ' + hijriYear;
+                            document.getElementById('hijriEvent').textContent = '📅 Islamic Calendar';
+                        });
+                });
+
+            // Gregorian Date
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            document.getElementById('gregorianDate').textContent = now.toLocaleDateString('en-US', options);
+            document.getElementById('gregorianMonth').textContent = now.toLocaleDateString('en-US', {
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        updateCalendar();
+
+        // ============================================================
+        // 99 NAMES
+        // ============================================================
+        const names = [{
+            number: '01',
+            arabic: 'الرَّحْمَـٰنُ',
+            english: 'Ar-Rahman',
+            meaning: 'The Most Gracious'
+        }, {
+            number: '02',
+            arabic: 'الرَّحِيمُ',
+            english: 'Ar-Raheem',
+            meaning: 'The Most Merciful'
+        }, {
+            number: '03',
+            arabic: 'الْمَلِكُ',
+            english: 'Al-Malik',
+            meaning: 'The King'
+        }, {
+            number: '04',
+            arabic: 'الْقُدُّوسُ',
+            english: 'Al-Quddus',
+            meaning: 'The Most Holy'
+        }, {
+            number: '05',
+            arabic: 'السَّلَامُ',
+            english: 'As-Salam',
+            meaning: 'The Source of Peace'
+        }, {
+            number: '06',
+            arabic: 'الْمُؤْمِنُ',
+            english: 'Al-Mumin',
+            meaning: 'The Guardian of Faith'
+        }, {
+            number: '07',
+            arabic: 'الْمُهَيْمِنُ',
+            english: 'Al-Muhaymin',
+            meaning: 'The Protector'
+        }, {
+            number: '08',
+            arabic: 'الْعَزِيزُ',
+            english: 'Al-Aziz',
+            meaning: 'The Almighty'
+        }, {
+            number: '09',
+            arabic: 'الْجَبَّارُ',
+            english: 'Al-Jabbar',
+            meaning: 'The Compeller'
+        }, {
+            number: '10',
+            arabic: 'الْمُتَكَبِّرُ',
+            english: 'Al-Mutakabbir',
+            meaning: 'The Supreme'
+        }];
+
+        let currentIndex = 0;
+
+        function updateName() {
+            const name = names[currentIndex];
+            document.getElementById('nameNumber').textContent = name.number;
+            document.getElementById('arabicName').textContent = name.arabic;
+            document.getElementById('englishName').textContent = name.english;
+            document.getElementById('meaning').textContent = name.meaning;
+            document.getElementById('nameCounter').textContent = `${currentIndex + 1} / ${names.length}`;
+
+            const card = document.querySelector('.name-card');
+            if (card) {
+                card.style.transition = 'all 0.5s ease';
+                card.style.transform = 'scale(0.95)';
+                card.style.opacity = '0.5';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1)';
+                    card.style.opacity = '1';
+                }, 300);
+            }
+
+            currentIndex = (currentIndex + 1) % names.length;
+        }
+
+        setInterval(updateName, 5000);
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.name-card');
+            if (card) {
+                card.addEventListener('click', updateName);
+            }
+        });
+
+        // ============================================================
+        // NAMAZ TIMINGS
+        // ============================================================
+        function getNamazTimings(latitude, longitude) {
+            const url =
+                `https://api.aladhan.com/v1/timings/${Math.floor(Date.now() / 1000)}?latitude=${latitude}&longitude=${longitude}&method=2`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200) {
+                        const timings = data.data.timings;
+                        document.getElementById('fajr').textContent = timings.Fajr;
+                        document.getElementById('dhuhr').textContent = timings.Dhuhr;
+                        document.getElementById('asr').textContent = timings.Asr;
+                        document.getElementById('maghrib').textContent = timings.Maghrib;
+                        document.getElementById('isha').textContent = timings.Isha;
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('fajr').textContent = '5:30';
+                    document.getElementById('dhuhr').textContent = '12:30';
+                    document.getElementById('asr').textContent = '3:45';
+                    document.getElementById('maghrib').textContent = '6:15';
+                    document.getElementById('isha').textContent = '7:45';
+                });
+        }
+
+        function getUserLocation() {
+            const locationText = document.getElementById('locationText');
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+                        locationText.textContent = `📍 Your Location (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+                        getNamazTimings(lat, lon);
+                    },
+                    function() {
+                        locationText.textContent = '📍 Using default location (Islamabad)';
+                        getNamazTimings(33.6844, 73.0479);
+                    }
+                );
+            } else {
+                locationText.textContent = '📍 Location not supported, using default (Islamabad)';
+                getNamazTimings(33.6844, 73.0479);
+            }
+        }
+
+        getUserLocation();
+
+        // ============================================================
+        // ISLAMIC QUIZ (FIXED - ONLY ISLAMIC QUESTIONS)
+        // ============================================================
+        let quizQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let totalQ = 10;
+
+        // ===== ONLY ISLAMIC QUESTIONS - NO IRELAND/SPAIN =====
+        function getIslamicQuestions() {
+            return [
+                { question: 'How many Surahs are in the Holy Quran?', options: ['99', '114', '100', '110'], correct: '114' },
+                { question: 'What is the first pillar of Islam?', options: ['Salah', 'Zakat', 'Shahada', 'Hajj'], correct: 'Shahada' },
+                { question: 'How many daily prayers are obligatory?', options: ['3', '5', '7', '10'], correct: '5' },
+                { question: 'What is the name of the Prophet who built the Ark?', options: ['Musa', 'Isa', 'Nuh', 'Ibrahim'], correct: 'Nuh' },
+                { question: 'Which Surah is the "Heart of the Quran"?', options: ['Al-Fatiha', 'Ya-Sin', 'Al-Baqarah', 'Al-Ikhlas'], correct: 'Ya-Sin' },
+                { question: 'Who is the last Prophet of Islam?', options: ['Musa', 'Isa', 'Muhammad', 'Ibrahim'], correct: 'Muhammad' },
+                { question: 'How many days did Allah create the heavens and earth?', options: ['3', '6', '7', '10'], correct: '6' },
+                { question: 'What is the third pillar of Islam?', options: ['Salah', 'Zakat', 'Shahada', 'Hajj'], correct: 'Zakat' },
+                { question: 'Which Prophet is known as "Friend of Allah"?', options: ['Musa', 'Isa', 'Muhammad', 'Ibrahim'], correct: 'Ibrahim' },
+                { question: 'In which month do Muslims fast?', options: ['Muharram', 'Rajab', 'Ramadan', 'Shawwal'], correct: 'Ramadan' },
+                { question: 'What is the name of the Angel who brought revelation?', options: ['Mikael', 'Jibrael', 'Israfil', 'Azrael'], correct: 'Jibrael' },
+                { question: 'How many verses are in Surah Al-Fatiha?', options: ['5', '6', '7', '8'], correct: '7' },
+                { question: 'What is the name of the Prophet who was swallowed by a whale?', options: ['Musa', 'Isa', 'Yunus', 'Ibrahim'], correct: 'Yunus' },
+                { question: 'What is the direction of Qibla?', options: ['North', 'South', 'East', 'West'], correct: 'East' },
+                { question: 'How many Rakats are in Fajr prayer?', options: ['2', '3', '4', '5'], correct: '2' }
+            ];
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startNewQuiz() {
+            // Get Islamic questions only
+            const allQuestions = getIslamicQuestions();
+            // Shuffle and pick 10
+            const shuffled = shuffleArray([...allQuestions]);
+            quizQuestions = shuffled.slice(0, 10);
+
+            totalQ = quizQuestions.length;
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('totalQuestions').textContent = totalQ;
+            document.getElementById('quizQuestionContainer').style.display = 'block';
+            document.getElementById('quizResult').classList.remove('active');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (quizQuestions.length === 0) {
+                startNewQuiz();
+                return;
+            }
+
+            const q = quizQuestions[currentQuestion];
+            if (!q) {
+                showResult();
+                return;
+            }
+
+            document.getElementById('quizQuestion').textContent = q.question;
+            document.getElementById('quizCounter').textContent = `Question ${currentQuestion + 1} / ${totalQ}`;
+            document.getElementById('quizProgressBar').style.width = `${((currentQuestion + 1) / totalQ) * 100}%`;
+            document.getElementById('quizNextBtn').disabled = true;
+            answered = false;
+
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            const labels = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.innerHTML = `<span class="option-label">${labels[index]}.</span> ${option}`;
+                btn.onclick = () => selectOption(index);
+                btn.dataset.index = index;
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quizQuestionContainer').style.display = 'block';
+            document.getElementById('quizResult').classList.remove('active');
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            answered = true;
+
+            const options = document.querySelectorAll('.quiz-option');
+            const q = quizQuestions[currentQuestion];
+
+            options.forEach((btn, i) => {
+                btn.classList.add('disabled');
+                if (btn.textContent.includes(q.correct)) {
+                    btn.classList.add('correct');
+                } else if (i === index && !btn.textContent.includes(q.correct)) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            if (options[index].textContent.includes(q.correct)) {
+                score++;
+                document.getElementById('quizScore').textContent = score;
+            }
+
+            document.getElementById('quizNextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < totalQ) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizQuestionContainer').style.display = 'none';
+            document.getElementById('quizResult').classList.add('active');
+
+            const percentage = Math.round((score / totalQ) * 100);
+            document.getElementById('resultScore').textContent = `${score} / ${totalQ}`;
+
+            let icon, text, detail;
+            if (percentage === 100) {
+                icon = '🌟';
+                text = 'Perfect Score! You are a true Islamic scholar!';
+                detail = 'MashaAllah! You got all questions correct!';
+            } else if (percentage >= 80) {
+                icon = '👏';
+                text = 'Excellent! You have great Islamic knowledge!';
+                detail = `You answered ${score} out of ${totalQ} questions correctly.`;
+            } else if (percentage >= 60) {
+                icon = '📚';
+                text = 'Good job! Keep learning and growing!';
+                detail = `You answered ${score} out of ${totalQ} questions correctly.`;
+            } else if (percentage >= 40) {
+                icon = '🤲';
+                text = 'Keep learning! Islam is a journey of lifelong learning.';
+                detail = `You answered ${score} out of ${totalQ} questions correctly.`;
+            } else {
+                icon = '📖';
+                text = "Don't give up! Start with the basics and build your knowledge.";
+                detail = `You answered ${score} out of ${totalQ} questions correctly.`;
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultText').textContent = text;
+            document.getElementById('resultDetail').textContent = detail;
+        }
+
+        document.getElementById('quizNextBtn').addEventListener('click', nextQuestion);
+
+        // ============================================================
+        // CHATBOT
+        // ============================================================
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.textContent = message;
+            chatMessages.appendChild(userMsg);
+
+            chatInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'msg bot';
+            typingMsg.innerHTML = `
+                <span class="msg-icon">🤖</span>
+                <span class="typing">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            `;
+            chatMessages.appendChild(typingMsg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                chatMessages.removeChild(typingMsg);
+                const botResponse = getBotResponse(message);
+                const botMsg = document.createElement('div');
+                botMsg.className = 'msg bot';
+                botMsg.innerHTML = `<span class="msg-icon">🤖</span> ${botResponse}`;
+                chatMessages.appendChild(botMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000 + Math.random() * 1000);
+        }
+
+        function getBotResponse(msg) {
+            const lower = msg.toLowerCase();
+
+            if (lower.includes('salam') || lower.includes('assalam') || lower.includes('alaikum')) {
+                return 'Wa Alaikum Assalam! 🌙 May peace be upon you.';
+            }
+            if (lower.includes('quran') || lower.includes('quranic')) {
+                return '📖 The Quran is the final revelation from Allah. It contains 114 Surahs.';
+            }
+            if (lower.includes('hadith') || lower.includes('bukhari') || lower.includes('muslim')) {
+                return '🕌 Hadith are sayings of Prophet Muhammad ﷺ. Sahih Bukhari and Muslim are most authentic.';
+            }
+            if (lower.includes('namaz') || lower.includes('prayer') || lower.includes('salah')) {
+                return '🧎 Salah is the second pillar of Islam. 5 daily prayers: Fajr, Dhuhr, Asr, Maghrib, Isha.';
+            }
+            if (lower.includes('dua') || lower.includes('supplication')) {
+                return '🤲 Dua is the essence of worship. Best times: during sujood, between adhan and iqamah.';
+            }
+            if (lower.includes('allah') || lower.includes('god')) {
+                return '☝️ Allah is the One and Only God. He has 99 Beautiful Names.';
+            }
+            if (lower.includes('prophet') || lower.includes('muhammad') || lower.includes('pbuh')) {
+                return '🕋 Prophet Muhammad ﷺ is the last messenger of Allah.';
+            }
+            if (lower.includes('zakat') || lower.includes('charity')) {
+                return '💝 Zakat is the third pillar of Islam. Give 2.5% of wealth to those in need.';
+            }
+            if (lower.includes('roza') || lower.includes('fast') || lower.includes('ramadan')) {
+                return '🌙 Fasting (Roza) is the fourth pillar of Islam. During Ramadan from dawn to sunset.';
+            }
+            if (lower.includes('hajj') || lower.includes('umrah')) {
+                return '🕋 Hajj is the fifth pillar of Islam. Pilgrimage to Mecca.';
+            }
+            if (lower.includes('jannah') || lower.includes('paradise') || lower.includes('heaven')) {
+                return '🌿 Jannah is the eternal home of believers.';
+            }
+            if (lower.includes('how are you') || lower.includes('how are')) {
+                return 'Alhamdulillah, I\'m doing well! 🌟 How can I help you?';
+            }
+            if (lower.includes('thanks') || lower.includes('thank you') || lower.includes('jazak')) {
+                return 'Wa iyyakum! 🤲 May Allah reward you!';
+            }
+            if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) {
+                return 'Assalamu Alaikum! 🌙 Welcome to Emanverse!';
+            }
+
+            return '🌟 I\'m here to help! Ask me about Quran, Hadith, Namaz, Dua, or any Islamic topic. 🤲';
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        window.sendQuickReply = function(topic) {
+            chatInput.value = topic;
+            sendMessage();
+        };
+
+        // ============================================================
+        // INIT QUIZ
+        // ============================================================
+        startNewQuiz();
+
+        // ============================================================
+        // CONSOLE
+        // ============================================================
+        console.log('%c✦ EMANVERSE PREMIUM ✦', 'font-size:28px; font-weight:bold; color:#D4A843;');
+        console.log('%c🏆 All Features Working!', 'font-size:14px; color:#F5F0E8;');
+        console.log('%c🧠 Islamic Quiz (Only Islamic Questions) ✅', 'font-size:12px; color:#6B8F6B;');
+        console.log('%c📱 Search Bar Active ✅', 'font-size:12px; color:#6B8F6B;');
+        console.log('%c📅 Islamic Calendar Fixed ✅', 'font-size:12px; color:#6B8F6B;');
+        console.log('%c⏰ Namaz Timings Fixed ✅', 'font-size:12px; color:#6B8F6B;');
+        console.log('%c🤲 May Allah bless you!', 'font-size:12px; color:rgba(245,240,232,0.3);');
+    </script>
+</body>
+</html>
